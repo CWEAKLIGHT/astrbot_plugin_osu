@@ -4,65 +4,61 @@
   <div class="anime-stripe"></div>
   <div class="dot-pattern"></div>
 
+  <!-- 干净纯色顶栏（无背景图、无左侧图标、无右侧多余胶囊） -->
   <div class="help-hero">
-    <div class="help-hero-ring"></div>
-    <div class="help-title-wrap">
-      <div class="help-badges">
-        <span class="pill pill-server-bancho">● 官服 / 私服通用</span>
-        <span class="pill pill-mode">前缀 ! / ！ / /</span>
-        <span class="pill pill-status-ranked">8 大核心指令</span>
-      </div>
-      <div class="help-title">osu! 查分插件 · 指令速查</div>
-      <div class="help-subtitle">五套日夜双主题玻璃面板 · rosu-pp 精准算分与真实难度曲线</div>
+    <div class="help-badges">
+      <span class="pill pill-server-bancho">● 官服 / 私服</span>
+      <span class="pill pill-mode">前缀 ! / ！ / /</span>
+      <span class="pill pill-status-ranked">rosu-pp</span>
     </div>
-    <div class="help-hero-chips">
-      <div class="help-stat-pill glass-strong">
-        <div class="k">当前主题</div>
-        <div class="v accent">{{ theme_cn }}</div>
-      </div>
-      <div class="help-stat-pill glass-strong">
-        <div class="k">版本</div>
-        <div class="v num">v1.0.0</div>
-      </div>
-    </div>
+    <div class="help-title">osu! 查分插件 · 指令速查</div>
+    <div class="help-subtitle">五套日夜双主题玻璃面板 · 07:00–18:00 晴空学园 / 其余时段夜色星穹</div>
   </div>
 
+  <!-- 中段：发光 Mod 风格指令牌 + 居中说明示例 + 竖线右侧标签 -->
   <div class="help-body">
     <div class="help-cmd-grid">
       {% for c in commands %}
-      <div class="help-cmd-card glass-strong" style="--cmd-accent:{{ c.accent }};">
-        <div class="help-cmd-top">
-          <div class="help-cmd-head">
-            <span class="help-cmd-name">{{ c.name }}</span>
+      <div class="help-cmd-card glass-strong" style="--cmd-accent:{{ c.accent }};--cmd-bg:{{ c.bg }};--cmd-glow:{{ c.glow }};">
+        <div class="help-cmd-tile">
+          <b>{{ c.name }}</b>
+          <small>{{ c.short }}</small>
+        </div>
+        <div class="help-cmd-mid">
+          <div class="help-cmd-desc">{{ c.desc }}</div>
+          <div class="help-cmd-ex">{{ c.example }}</div>
+        </div>
+        <div class="help-cmd-right">
+          <div class="bp-divider" style="height:36px;"></div>
+          <div class="help-cmd-panel-col">
+            <span class="help-cmd-panel-name">{{ c.panel }}</span>
             <span class="help-cmd-aliases">{{ c.aliases }}</span>
           </div>
-          <span class="help-cmd-panel-tag">{{ c.panel }}</span>
         </div>
-        <div class="help-cmd-desc">{{ c.desc }}</div>
-        <div class="help-cmd-ex"><span>示例</span>{{ c.example }}</div>
       </div>
       {% endfor %}
     </div>
 
+    <!-- 底部三联：左上彩色贴标 + 底部 3.5px 发光色条 -->
     <div class="help-mods-footer">
       <div class="help-tip-card glass-strong" style="--tip-accent:#38bdf8;">
-        <div class="help-tip-head">切换游戏模式</div>
+        <div class="help-tip-tag">切换游戏模式</div>
         <div class="help-tip-body">
-          临时附加 <span class="help-code">:0</span> std · <span class="help-code">:1</span> taiko · <span class="help-code">:2</span> catch · <span class="help-code">:3</span> mania；永久切换用 <span class="help-code">!gamemode 0~3</span>（或 <span class="help-code">!gm 3</span>）。
+          临时加 <span class="help-code">:0</span> std · <span class="help-code">:1</span> taiko · <span class="help-code">:2</span> catch · <span class="help-code">:3</span> mania（中英文冒号/空格通吃）；永久切用 <span class="help-code">!gamemode 0~3</span> / <span class="help-code">!gm 3</span>。
         </div>
       </div>
 
       <div class="help-tip-card glass-strong" style="--tip-accent:#ff5e9c;">
-        <div class="help-tip-head">私服与 Mod 修饰</div>
+        <div class="help-tip-tag">私服与 Mod 修饰</div>
         <div class="help-tip-body">
           <span class="help-code">&amp;sb</span> ppy.sb · <span class="help-code">&amp;gu</span> 咕哦服，不写默认官服。<span class="help-code">+HDDT</span> 模拟或筛选 Mod（官服 RX 封印不计 PP，私服正常计）。
         </div>
       </div>
 
       <div class="help-tip-card glass-strong" style="--tip-accent:#a855f7;">
-        <div class="help-tip-head">主题与懒人复用</div>
+        <div class="help-tip-tag">主题与懒人复用</div>
         <div class="help-tip-body">
-          <span class="help-code">!osu theme auto / light / dark</span> 切日夜主题（07:00–18:00 亮、其余暗）；<span class="help-code">!score</span> / <span class="help-code">!map</span> / <span class="help-code">!mp</span> 省参自动沿用上一条。
+          <span class="help-code">!osu theme auto / light / dark</span> 切换个人主题；<span class="help-code">!score</span> / <span class="help-code">!map</span> / <span class="help-code">!mp</span> 不带参数自动沿用本群上一条。
         </div>
       </div>
     </div>
