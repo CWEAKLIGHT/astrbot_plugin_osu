@@ -1,64 +1,156 @@
 {% extends "base.html" %}
 {% block card %}
 <div class="osu-card card-help" id="cardHelp">
-  <div class="anime-stripe"></div>
-  <div class="dot-pattern"></div>
-
-  <!-- 干净纯色顶栏（无背景图、无左侧图标、无右侧多余胶囊） -->
   <div class="help-hero">
-    <div class="help-badges">
-      <span class="pill pill-server-bancho">● 官服 / 私服</span>
-      <span class="pill pill-mode">前缀 ! / ！</span>
-      <span class="pill pill-status-ranked">rosu-pp</span>
-    </div>
-    <div class="help-title">osu! 查分插件 · 指令速查</div>
-    <div class="help-subtitle">五套日夜双主题玻璃面板 · 07:00–18:00 晴空学园 / 其余时段夜色星穹</div>
+    <div class="help-title">!help</div>
   </div>
 
-  <!-- 中段：发光 Mod 风格指令牌 + 居中说明示例 + 竖线右侧标签 -->
   <div class="help-body">
-    <div class="help-cmd-grid">
-      {% for c in commands %}
-      <div class="help-cmd-card glass-strong" style="--cmd-accent:{{ c.accent }};--cmd-bg:{{ c.bg }};--cmd-glow:{{ c.glow }};">
-        <div class="help-cmd-tile">
-          <b>{{ c.name }}</b>
-          <small>{{ c.short }}</small>
+    <div class="help-columns">
+      <!-- 左列：账号、档案与近期成绩 -->
+      <div class="help-col">
+        <div class="help-col-head">
+          <span class="help-col-bar" style="--col-accent:#ff5e9c;"></span>
+          <span>账号与近期成绩</span>
         </div>
-        <div class="help-cmd-mid">
-          <div class="help-cmd-desc">{{ c.desc }}</div>
-          <div class="help-cmd-ex">{{ c.example }}</div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!bind</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">绑定 osu! 账号（!unbind 解绑）</div>
+            <div class="help-cmd-sub">
+              <span>!bind</span><span class="help-arg">用户名</span>
+              <span class="help-sep">·</span>
+              <span>!bind</span><span class="help-arg">用户名</span><span>&amp;sb</span>
+            </div>
+          </div>
         </div>
-        <div class="help-cmd-right">
-          <div class="bp-divider" style="height:36px;"></div>
-          <div class="help-cmd-panel-col">
-            <span class="help-cmd-panel-name">{{ c.panel }}</span>
-            <span class="help-cmd-aliases">{{ c.aliases }}</span>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!info</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">玩家档案、KPI 与 90 天排名趋势</div>
+            <div class="help-cmd-sub">
+              <span>!i</span><span class="help-sep">·</span><span>!me</span>
+              <span class="help-sep">·</span>
+              <span>!info</span><span class="help-arg">@群友 / 用户名</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!re</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">最近游玩成绩（含 Fail）</div>
+            <div class="help-cmd-sub">
+              <span>!r</span><span class="help-sep">·</span>
+              <span>!re</span><span class="help-arg">序号 / 区间</span>
+              <span class="help-sep">·</span>
+              <span>!re</span><span class="help-arg">@群友 / 用户名</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!pr</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">最近通关 Pass 成绩（不含 Fail）</div>
+            <div class="help-cmd-sub">
+              <span>!p</span><span class="help-sep">·</span>
+              <span>!pr</span><span class="help-arg">序号 / 区间</span>
+              <span class="help-sep">·</span>
+              <span>!pr</span><span class="help-arg">@群友 / 用户名</span>
+            </div>
           </div>
         </div>
       </div>
-      {% endfor %}
+
+      <!-- 右列：榜单、谱面与房间 -->
+      <div class="help-col">
+        <div class="help-col-head">
+          <span class="help-col-bar" style="--col-accent:#38bdf8;"></span>
+          <span>榜单、谱面与房间</span>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!bp</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">Top 10 画廊 · 单条成绩大卡</div>
+            <div class="help-cmd-sub">
+              <span>!b</span><span class="help-sep">·</span>
+              <span>!bp</span><span class="help-arg">序号 / 区间</span>
+              <span class="help-sep">·</span>
+              <span>!bp</span><span class="help-arg">p页码</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!score</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">指定谱面个人最好成绩</div>
+            <div class="help-cmd-sub">
+              <span>!s</span><span class="help-arg">谱面ID</span>
+              <span class="help-sep">·</span>
+              <span>!score</span><span class="help-arg">谱面ID</span><span class="help-arg">+Mod</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!map</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">谱面模拟 PP、难度曲线与全难度 ID</div>
+            <div class="help-cmd-sub">
+              <span>!m</span><span class="help-arg">谱面ID / 链接</span><span class="help-arg">+Mod</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-cmd-row">
+          <span class="help-cmd-name">!mp</span>
+          <span class="help-cmd-slash">/</span>
+          <div class="help-cmd-right">
+            <div class="help-cmd-desc">视奸多人房开歌（STB · Lazer）</div>
+            <div class="help-cmd-sub">
+              <span>!mp</span><span class="help-arg">STB房号</span>
+              <span class="help-sep">·</span>
+              <span>!mp</span><span class="help-arg">Lazer房间链接</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- 底部三联：左上彩色贴标 + 底部 3.5px 发光色条 -->
-    <div class="help-mods-footer">
-      <div class="help-tip-card glass-strong" style="--tip-accent:#38bdf8;">
-        <div class="help-tip-tag">切换游戏模式</div>
-        <div class="help-tip-body">
-          临时加 <span class="help-code">:0</span> std · <span class="help-code">:1</span> taiko · <span class="help-code">:2</span> catch · <span class="help-code">:3</span> mania（中英文冒号/空格通吃）；永久切用 <span class="help-code">!gamemode 0~3</span> / <span class="help-code">!gm 3</span>。
+    <div class="help-footer-strip glass-strong">
+      <div class="help-note-col" style="--note-accent:#38bdf8;">
+        <div class="help-note-head"><span class="help-note-dot"></span>切换模式</div>
+        <div class="help-note-lines">
+          <div class="help-note-line"><span class="help-note-key">:0</span><span>std</span><span class="help-sep">·</span><span class="help-note-key">:1</span><span>taiko</span><span class="help-sep">·</span><span class="help-note-key">:2</span><span>catch</span><span class="help-sep">·</span><span class="help-note-key">:3</span><span>mania</span></div>
+          <div class="help-note-line"><span class="help-note-key">!gamemode</span><span class="help-arg">0~3</span><span class="help-sep">/</span><span class="help-note-key">!gm</span><span class="help-arg">0~3</span><span class="help-note-dim">永久切</span></div>
         </div>
       </div>
 
-      <div class="help-tip-card glass-strong" style="--tip-accent:#ff5e9c;">
-        <div class="help-tip-tag">私服与 Mod 修饰</div>
-        <div class="help-tip-body">
-          <span class="help-code">&amp;sb</span> ppy.sb · <span class="help-code">&amp;gu</span> 咕哦服，不写默认官服。<span class="help-code">+HDDT</span> 模拟或筛选 Mod（官服 RX 封印不计 PP，私服正常计）。
+      <div class="help-note-col" style="--note-accent:#ff5e9c;">
+        <div class="help-note-head"><span class="help-note-dot"></span>私服与 Mod</div>
+        <div class="help-note-lines">
+          <div class="help-note-line"><span class="help-note-key">&amp;sb</span><span>ppy.sb</span><span class="help-sep">·</span><span class="help-note-key">&amp;gu</span><span>咕哦服</span><span class="help-note-dim">(默认官服)</span></div>
+          <div class="help-note-line"><span class="help-arg">+Mod</span><span>筛选模拟</span><span class="help-note-dim">(官服RX不计PP)</span></div>
         </div>
       </div>
 
-      <div class="help-tip-card glass-strong" style="--tip-accent:#a855f7;">
-        <div class="help-tip-tag">主题与懒人复用</div>
-        <div class="help-tip-body">
-          <span class="help-code">!osu theme auto / light / dark</span> 切换个人主题；<span class="help-code">!score</span> / <span class="help-code">!map</span> / <span class="help-code">!mp</span> 不带参数自动沿用本群上一条。
+      <div class="help-note-col" style="--note-accent:#a855f7;">
+        <div class="help-note-head"><span class="help-note-dot"></span>主题与复用</div>
+        <div class="help-note-lines">
+          <div class="help-note-line"><span class="help-note-key">!osu theme</span><span class="help-arg">auto / light / dark</span></div>
+          <div class="help-note-line"><span class="help-note-key">!score</span><span class="help-sep">/</span><span class="help-note-key">!map</span><span class="help-sep">/</span><span class="help-note-key">!mp</span><span class="help-note-dim">不填自动复用</span></div>
         </div>
       </div>
     </div>

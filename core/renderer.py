@@ -829,19 +829,29 @@ class PanelRenderer:
         cover_uri: str,
         item_cover_uris: list[str],
         range_start: int = 1,
+        gallery_kind: str = "bp",
         theme: str,
     ) -> bytes:
         srv = SERVER_META.get(user.server, SERVER_META["bancho"])
         n = max(1, len(scores))
-        avg_pp = sum(float(s.pp or 0.0) for s in scores) / n
+        pp_vals = [float(s.pp) for s in scores if s.pp is not None and s.passed]
+        avg_pp_text = f"{(sum(pp_vals) / len(pp_vals)):.1f}" if pp_vals else "—"
         avg_acc = sum(float(s.accuracy or 0.0) for s in scores) / n
 
+        is_bp = gallery_kind == "bp"
         items = []
         for i, s in enumerate(scores):
-            rank_idx = s.bp_index or (range_start + i)
-            idx_cls = f"top{rank_idx}" if rank_idx <= 3 else ""
+            rank_idx = (s.bp_index if is_bp and s.bp_index else (range_start + i))
+            idx_cls = f"top{rank_idx}" if (is_bp and rank_idx <= 3) else ""
             raw_r = s.rank.upper()
-            rank_cls = raw_r if raw_r in ("X", "XH", "S", "SH", "A", "B", "C", "D") else "D"
+            is_fail = (not s.passed) or raw_r == "F"
+            if is_fail:
+                rank_cls = "F"
+                rank_disp = "F"
+            else:
+                rank_cls = raw_r if raw_r in ("X", "XH", "S", "SH", "A", "B", "C", "D") else "D"
+                rank_disp = s.rank_display
+            pp_disp = str(round(s.pp)) if s.pp is not None else "—"
             items.append(
                 {
                     "idx": rank_idx,
@@ -854,28 +864,40 @@ class PanelRenderer:
                     "combo": f"{s.max_combo:,}x",
                     "time": format_relative_time(s.ended_at),
                     "rank_cls": rank_cls,
-                    "rank_disp": s.rank_display,
-                    "pp": str(round(s.pp or 0)),
+                    "rank_disp": rank_disp,
+                    "is_fail": is_fail,
+                    "pp": pp_disp,
                     "cover_uri": item_cover_uris[i] if i < len(item_cover_uris) and item_cover_uris[i] else DEFAULT_MAP_COVER_URI,
                 }
             )
 
         end_idx = range_start + len(scores) - 1
-        range_badge = f"BP #{range_start}–{end_idx}" if range_start > 1 else ""
-        avg_label = "前十均分" if range_start == 1 and len(scores) <= 10 else "本页均分"
+        if gallery_kind == "re":
+            gallery_subtitle = "的最近游玩"
+            range_badge = f"RE #{range_start}–{end_idx}"
+            avg_label = "本组均分"
+        elif gallery_kind == "pr":
+            gallery_subtitle = "的最近通关"
+            range_badge = f"PR #{range_start}–{end_idx}"
+            avg_label = "本组均分"
+        else:
+            gallery_subtitle = "的最佳成绩"
+            range_badge = f"BP #{range_start}–{end_idx}" if range_start > 1 else ""
+            avg_label = "前十均分" if range_start == 1 and len(scores) <= 10 else "本页均分"
 
         ctx = {
             "theme": theme,
             "server_label": srv["label"],
             "server_pill_cls": srv["pill_cls"],
             "mode_label": MODE_DISPLAY.get(user.mode, "osu!std"),
+            "gallery_subtitle": gallery_subtitle,
             "range_badge": range_badge,
             "avatar_uri": avatar_uri or DEFAULT_AVATAR_URI,
             "cover_uri": cover_uri or DEFAULT_USER_COVER_URI,
             "username": user.username,
             "user_pp_text": f"{round(user.pp):,}",
             "avg_label": avg_label,
-            "avg_pp_text": f"{avg_pp:.1f}",
+            "avg_pp_text": avg_pp_text,
             "avg_acc_text": f"{avg_acc:.2f}%",
             "items": items,
         }
@@ -996,99 +1018,5 @@ class PanelRenderer:
         return await self.render_html_to_png(html, "#cardMp")
 
     async def render_help_card(self, *, theme: str) -> bytes:
-        commands = [
-            {
-                "name": "!bind",
-                "short": "账号绑定",
-                "aliases": "!unbind",
-                "panel": "文字回执",
-                "desc": "绑定 osu! 账号，支持指定默认模式与私服",
-                "example": "!bind CweakLIghT  ·  !bind 用户名 &sb",
-                "accent": "#0284c7",
-                "bg": "linear-gradient(135deg, #38bdf8, #0284c7)",
-                "glow": "rgba(56, 189, 248, 0.45)",
-            },
-            {
-                "name": "!info",
-                "short": "!i · !me",
-                "aliases": "!ymi",
-                "panel": "玩家档案",
-                "desc": "玩家背景横幅、6 项 KPI、90 天趋势与 Top 3",
-                "example": "!info  ·  !info @群友  ·  !info 用户名",
-                "accent": "#ec4899",
-                "bg": "linear-gradient(135deg, #ff5e9c, #db2777)",
-                "glow": "rgba(255, 94, 156, 0.48)",
-            },
-            {
-                "name": "!re",
-                "short": "!r · !rs",
-                "aliases": "含 Fail",
-                "panel": "单成绩卡",
-                "desc": "查询最近游玩记录（含 Fail，可查第 N 把）",
-                "example": "!re  ·  !re 2  ·  !re @群友",
-                "accent": "#e11d48",
-                "bg": "linear-gradient(135deg, #fb7185, #e11d48)",
-                "glow": "rgba(251, 113, 133, 0.45)",
-            },
-            {
-                "name": "!pr",
-                "short": "!p · !ympr",
-                "aliases": "仅 Pass",
-                "panel": "单成绩卡",
-                "desc": "查询最近通关 Pass 成绩（自动过滤 Fail）",
-                "example": "!pr  ·  !pr 3  ·  !pr 用户名",
-                "accent": "#059669",
-                "bg": "linear-gradient(135deg, #34d399, #059669)",
-                "glow": "rgba(52, 211, 153, 0.45)",
-            },
-            {
-                "name": "!bp",
-                "short": "!b · !ymbp",
-                "aliases": "画廊/单条",
-                "panel": "BP 榜单",
-                "desc": "默认 Top 10 画廊；带单号看大卡，带区间翻页",
-                "example": "!bp  ·  !bp 1  ·  !bp 11-20  ·  !bp p2",
-                "accent": "#d97706",
-                "bg": "linear-gradient(135deg, #fbbf24, #d97706)",
-                "glow": "rgba(251, 191, 36, 0.48)",
-            },
-            {
-                "name": "!score",
-                "short": "!s · !sc",
-                "aliases": "单图查分",
-                "panel": "单成绩卡",
-                "desc": "查询指定谱面最好成绩，可附 +Mod 精准筛选",
-                "example": "!score 2316176  ·  !s 339055 +HDDT",
-                "accent": "#6366f1",
-                "bg": "linear-gradient(135deg, #8b5cf6, #4f46e5)",
-                "glow": "rgba(139, 92, 246, 0.48)",
-            },
-            {
-                "name": "!map",
-                "short": "!m · !ymm",
-                "aliases": "模拟 PP",
-                "panel": "谱面预测",
-                "desc": "模拟 95~100% PP、真实难度曲线与全难度 ID",
-                "example": "!map 339055 +HDDT  ·  !map 谱面链接",
-                "accent": "#0ea5e9",
-                "bg": "linear-gradient(135deg, #22d3ee, #0284c7)",
-                "glow": "rgba(34, 211, 238, 0.45)",
-            },
-            {
-                "name": "!mp",
-                "short": "!match",
-                "aliases": "!room",
-                "panel": "多人视奸",
-                "desc": "视奸多人房开歌（STB 填 ID，Lazer 填链接）",
-                "example": "!mp 116845234  ·  !mp Lazer房间链接",
-                "accent": "#9333ea",
-                "bg": "linear-gradient(135deg, #e879f9, #9333ea)",
-                "glow": "rgba(232, 121, 249, 0.45)",
-            },
-        ]
-        ctx = {
-            "theme": theme,
-            "commands": commands,
-        }
-        html = self.env.get_template("help.html").render(**ctx)
+        html = self.env.get_template("help.html").render(theme=theme)
         return await self.render_html_to_png(html, "#cardHelp")

@@ -1219,6 +1219,7 @@
   .bp-rank-B  { color: #3b82f6; }
   .bp-rank-C  { color: #a855f7; }
   .bp-rank-D  { color: #f43f5e; }
+  .bp-rank-F  { color: #f43f5e; }
   [data-theme="dark-anime"] .bp-rank-SH { color: #cbd5e1; }
   [data-theme="dark-anime"] .bp-rank-XH { color: #7dd3fc; }
   .bp-divider {
@@ -1242,6 +1243,12 @@
     align-items: baseline;
     justify-content: flex-end;
     gap: 2px;
+  }
+  .bp-pp-only.is-fail {
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    opacity: 0.78;
   }
   .bp-pp-only small {
     font-size: 12.5px;
@@ -1670,184 +1677,220 @@
   .mp-song-item.is-now .mp-song-bid { color: var(--accent); }
 
   /* ==========================================================================
-     9. 面板六：HELP 指令速查帮助卡 (1080 × 自适应)
-        极简纯色底 + 发光 Mod 风格指令牌 + 竖线分隔 + 左上贴标底色条三联卡
+     9. 面板六：HELP 指令速查帮助卡 (860 × 自适应)
+        大留白极简纯色排版：无点阵无彩虹条 + 去碎框双列纵向清单 + 带框参数槽 + 底部三栏速查条
      ========================================================================== */
-  .card-help { display: flex; flex-direction: column; }
+  .card-help {
+    width: 860px;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 38px 36px;
+  }
   .help-hero {
     position: relative;
     z-index: 10;
-    padding: 26px 28px 18px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--card-outline);
   }
-  .help-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
   .help-title {
-    font-size: 36px;
+    font-family: var(--font-num);
+    font-size: 44px;
     font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
     color: var(--text-primary);
-  }
-  .help-subtitle {
-    margin-top: 5px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text-secondary);
   }
 
   .help-body {
     position: relative;
     z-index: 10;
-    padding: 18px 26px 24px;
+    padding-top: 24px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 28px;
   }
-  .help-cmd-grid {
+
+  .help-columns {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 11px;
-  }
-  .help-cmd-card {
-    border-radius: 16px;
-    padding: 12px 15px 12px 13px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
+    gap: 44px;
     position: relative;
-    overflow: hidden;
   }
-  /* 沿用图一 Mod 墙同款高饱和发光牌 */
-  .help-cmd-tile {
-    width: 92px;
-    height: 50px;
-    border-radius: 12px;
-    flex-shrink: 0;
+  .help-columns::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    width: 1px;
+    background: var(--card-outline);
+    opacity: 0.7;
+  }
+  .help-col {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+  }
+  .help-col-head {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1px;
-    background: var(--cmd-bg);
-    border: 2px solid rgba(255, 255, 255, 0.86);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22), 0 0 12px var(--cmd-glow);
-    color: #ffffff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.26);
-  }
-  .help-cmd-tile b {
-    font-family: var(--font-num);
-    font-size: 19px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.02em;
-  }
-  .help-cmd-tile small {
-    font-family: var(--font-num);
-    font-size: 10px;
+    gap: 8px;
+    font-size: 12px;
     font-weight: 800;
-    opacity: 0.90;
-    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
   }
-  .help-cmd-mid {
+  .help-col-bar {
+    width: 3.5px;
+    height: 13px;
+    border-radius: 999px;
+    background: var(--col-accent, var(--accent));
+    display: inline-block;
+  }
+
+  .help-cmd-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 2px;
+    border-bottom: 1px solid var(--card-outline);
+  }
+  .help-cmd-row:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+  .help-cmd-name {
+    font-family: var(--font-num);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--accent);
+    width: 72px;
+    flex-shrink: 0;
+  }
+  .help-cmd-slash {
+    font-family: var(--font-num);
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text-muted);
+    opacity: 0.42;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .help-cmd-right {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+    padding-top: 2px;
   }
   .help-cmd-desc {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--text-primary);
-    line-height: 1.25;
+    line-height: 1.28;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .help-cmd-ex {
+  .help-cmd-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
     font-family: var(--font-num);
     font-size: 12px;
     font-weight: 700;
-    color: var(--text-secondary);
+    color: var(--text-muted);
+    line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .help-cmd-right {
-    display: flex;
+  .help-sep {
+    opacity: 0.45;
+    margin: 0 2px;
+  }
+  .help-arg {
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-  .help-cmd-panel-col {
-    min-width: 68px;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 3px;
-  }
-  .help-cmd-panel-name {
-    font-size: 12px;
-    font-weight: 900;
-    color: var(--cmd-accent, var(--accent));
-    line-height: 1.1;
-  }
-  .help-cmd-aliases {
-    font-family: var(--font-num);
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--text-muted);
-    line-height: 1.1;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-secondary);
+    background: var(--card-surface-subtle);
+    border: 1px solid var(--card-outline);
   }
 
-  /* 底部三联卡：完全沿用图二评级盒 + 图四模拟 PP 格的左上贴标 + 底部 3.5px 发光色条 */
-  .help-mods-footer {
+  .help-footer-strip {
+    border-radius: 16px;
+    padding: 18px 22px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 11px;
+    gap: 24px;
   }
-  .help-tip-card {
-    border-radius: 14px;
-    padding: 11px 14px 13px;
+  .help-note-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    position: relative;
+  }
+  .help-note-col:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--card-outline);
+    opacity: 0.85;
+  }
+  .help-note-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--note-accent, var(--accent));
+    line-height: 1.1;
+  }
+  .help-note-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--note-accent, var(--accent));
+    flex-shrink: 0;
+  }
+  .help-note-lines {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    position: relative;
-    overflow: hidden;
   }
-  .help-tip-card::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 3.5px;
-    background: var(--tip-accent, var(--accent));
-    opacity: 0.90;
-  }
-  .help-tip-tag {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: var(--tip-accent, var(--accent));
-    line-height: 1;
-    align-self: flex-start;
-  }
-  .help-tip-body {
+  .help-note-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
     font-size: 12px;
     font-weight: 700;
     color: var(--text-secondary);
-    line-height: 1.55;
+    line-height: 1.45;
+    white-space: nowrap;
   }
-  .help-code {
-    display: inline-block;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--card-surface-subtle);
-    border: 1px solid var(--card-outline);
+  .help-note-key {
     font-family: var(--font-num);
-    font-size: 11.5px;
     font-weight: 800;
     color: var(--text-primary);
-    margin: 0 1px;
+  }
+  .help-note-dim {
+    color: var(--text-muted);
+    font-weight: 700;
   }
   html, body {
     margin: 0;

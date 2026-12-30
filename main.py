@@ -66,8 +66,8 @@ HELP_TEXT = """【osu! 查分插件 · 指令速查】
 
 1. !bind <用户名/UID> [:模式] [&sb|&gu]   绑定账号（!unbind 解绑）
 2. !info [玩家/@群友]                     玩家个人档案卡
-3. !re [玩家/@群友] [序号]                最近成绩（含 Fail）
-4. !pr [玩家/@群友] [序号]                最近通关（仅 Pass）
+3. !re [玩家/@群友] [序号 | 1-10]         最近成绩（含 Fail）
+4. !pr [玩家/@群友] [序号 | 1-10]         最近通关（仅 Pass）
 5. !bp [玩家/@群友] [序号 | 11-20 | p2]   BP 画廊 / 单条成绩大卡
 6. !score [bid/链接] [玩家] [+Mod]        指定谱面成绩（省略 bid 用上一张）
 7. !map [bid/链接] [+HDDT]                谱面信息、模拟 PP 与全难度 ID
@@ -460,9 +460,50 @@ class OsuLookupPlugin(Star):
         server, mode = self._resolve_server_and_mode(parsed, sender_key, at_key)
         user = await self._resolve_target_user(parsed, sender_key, at_key, server, mode)
         include_fails = parsed.cmd == "re"
-        idx = max(1, parsed.index or 1)
         rx_pool = server == "sb" and any(m.acronym.upper() == "RX" for m in parsed.mods)
+        label = "最近游玩" if include_fails else "最近通关"
 
+        # Range gallery mode (e.g. `!re 1-10`, `!pr 1-5`, `!re p2`) -> Panel 03 gallery
+        if parsed.range_start is not None:
+            start = parsed.range_start
+            end = parsed.range_end or (start + 9)
+            count = max(1, min(20, end - start + 1))
+
+            scores = await self.api.get_user_scores(
+                user.id,
+                "recent",
+                mode=mode,
+                server=server,
+                include_fails=include_fails,
+                limit=count,
+                offset=start - 1,
+                rx_pool=rx_pool,
+            )
+            if not scores:
+                raise OsuApiError(f"{user.username} 在过去 24 小时内没有找到 #{start}–{end} 区间的{label}记录。")
+
+            if scores[0].beatmap.bid > 0:
+                self.storage.set_last_bid(session_key, scores[0].beatmap.bid)
+
+            av_task = self.api.fetch_image_data_uri(user.avatar_url, max_width=256)
+            cov_task = self.api.fetch_image_data_uri(user.cover_url, max_width=1280)
+            bg_tasks = [
+                self.api.fetch_image_data_uri(s.beatmap.cover_url, s.beatmap.fallback_cover_url, max_width=480)
+                for s in scores
+            ]
+            res = await asyncio.gather(av_task, cov_task, *bg_tasks)
+            return await self.renderer.render_bp_card(
+                user,
+                scores,
+                avatar_uri=res[0],
+                cover_uri=res[1],
+                item_cover_uris=list(res[2:]),
+                range_start=start,
+                gallery_kind=parsed.cmd,
+                theme=theme,
+            )
+
+        idx = max(1, parsed.index or 1)
         scores = await self.api.get_user_scores(
             user.id,
             "recent",
@@ -474,7 +515,6 @@ class OsuLookupPlugin(Star):
             rx_pool=rx_pool,
         )
         if not scores or len(scores) < idx:
-            label = "最近游玩" if include_fails else "最近通关"
             raise OsuApiError(f"{user.username} 在过去 24 小时内没有找到第 {idx} 条{label}记录。")
 
         target_score = scores[idx - 1]

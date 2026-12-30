@@ -216,8 +216,8 @@ def parse_command(text: str) -> ParsedCommand | None:
         attached_prefix = sp[0]
         rest = sp[1] if len(sp) > 1 else ""
     elif rest and not rest[0].isspace():
-        # Something like `!bp1` or `!re2`? Allow digits directly after short cmds (`re2`, `pr3`, `bp1`)
-        if re.match(r"^\d{1,3}(\s|$)", rest) and raw_cmd in ("re", "r", "pr", "p", "bp", "b", "gm", "gamemode", "mode"):
+        # Support compact index/range right after short cmds (`!bp1`, `!re2`, `!re1-10`, `!pr1-5`)
+        if re.match(r"^\d{1,3}(?:\s*[-~]\s*\d{1,3})?(\s|$)", rest) and raw_cmd in ("re", "r", "pr", "p", "bp", "b", "gm", "gamemode", "mode"):
             rest = " " + rest
         else:
             return None
@@ -306,7 +306,7 @@ def parse_command(text: str) -> ParsedCommand | None:
                 parsed.range_end = min(100, max(s_i, e_i))
                 continue
             m_pg = RE_PAGE_TOKEN.match(tok)
-            if m_pg and canonical == "bp":
+            if m_pg:
                 pg = max(1, min(10, int(m_pg.group(1))))
                 parsed.range_start = (pg - 1) * 10 + 1
                 parsed.range_end = pg * 10

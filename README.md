@@ -74,8 +74,8 @@ Config file location (managed by AstrBot): `<astrbot_data>/config/astrbot_plugin
 | `!unbind` | `!ubind`, `!unlink` | `[&sb\|&gu]` | Text |
 | `!gamemode` | `!gm`, `!mode`, `!setmode` | `<0\|1\|2\|3\|osu\|taiko\|catch\|mania> [&srv]` | Text |
 | `!info` | `!i`, `!me`, `!u`, `!user`, `!stat`, `!ymi` | `[user\|@at] [:mode] [&srv]` | PNG |
-| `!re` | `!r`, `!rs`, `!recent`, `!ymre` | `[user\|@at] [index] [:mode] [&srv]` | PNG (includes fails) |
-| `!pr` | `!p`, `!pass`, `!ympr` | `[user\|@at] [index] [:mode] [&srv]` | PNG (passes only) |
+| `!re` | `!r`, `!rs`, `!recent`, `!ymre` | `[user\|@at] [idx\|start-end\|pN] [:mode] [&srv]` | PNG (includes fails; single card or range gallery) |
+| `!pr` | `!p`, `!pass`, `!ympr` | `[user\|@at] [idx\|start-end\|pN] [:mode] [&srv]` | PNG (passes only; single card or range gallery) |
 | `!bp` | `!b`, `!top`, `!best`, `!ymbp` | `[user\|@at] [idx\|start-end\|pN] [:mode] [&srv]` | PNG (single card if `idx`, gallery otherwise) |
 | `!score` | `!s`, `!sc`, `!ymscore` | `[bid\|url] [user\|@at] [+Mods] [:mode] [&srv]` | PNG (reuses session last `bid` if omitted) |
 | `!map` | `!m`, `!beatmap`, `!ymm` | `[bid\|sid\|url] [+Mods] [:mode]` | PNG (reuses session last `bid` if omitted) |

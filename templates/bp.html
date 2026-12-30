@@ -16,7 +16,7 @@
             {% if range_badge %}<span class="pill pill-mode num">{{ range_badge }}</span>{% endif %}
           </div>
           <div style="font-size:28px;font-weight:900;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,0.4);">
-            {{ username }} <span style="font-size:15px;font-weight:700;color:rgba(255,255,255,0.82);">的最佳成绩</span>
+            {{ username }} <span style="font-size:15px;font-weight:700;color:rgba(255,255,255,0.82);">{{ gallery_subtitle | default("的最佳成绩") }}</span>
           </div>
         </div>
       </div>
@@ -60,7 +60,11 @@
       <div class="bp-score-right">
         <div class="bp-rank-txt bp-rank-{{ b.rank_cls }}">{{ b.rank_disp }}</div>
         <div class="bp-divider"></div>
+        {% if b.is_fail %}
+        <div class="bp-pp-only is-fail num">FAIL</div>
+        {% else %}
         <div class="bp-pp-only num">{{ b.pp }}<small>pp</small></div>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
