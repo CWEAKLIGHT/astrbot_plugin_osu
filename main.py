@@ -62,7 +62,7 @@ def _resolve_data_dir() -> Path:
 
 
 HELP_TEXT = """【osu! 查分插件 · 指令速查】
-支持前缀：! / ！ / /
+支持前缀：! / ！ / /（帮助可用 !help 或 !osu）
 
 1. !bind <用户名/UID> [:模式] [&sb|&gu]   绑定账号（!unbind 解绑）
 2. !info [玩家/@群友]                     玩家个人档案卡

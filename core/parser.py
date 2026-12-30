@@ -79,6 +79,7 @@ COMMAND_ALIASES: dict[str, str] = {
     "osu": "osu",
     "osuhelp": "osu",
     "ymhelp": "osu",
+    "help": "osu",
 }
 
 SERVER_ALIASES: dict[str, str] = {
@@ -194,6 +195,10 @@ def parse_command(text: str) -> ParsedCommand | None:
 
     raw_cmd = m.group(1).lower()
     rest = m.group(2)
+
+    # Keep `/help` free for AstrBot's built-in global help; only handle `!help` / `！help`
+    if raw_cmd == "help" and stripped.startswith("/"):
+        return None
 
     # Support compact attached suffixes right after command word:
     # e.g. `!bp:3`, `!pr&sb`, `!info:1&gu`
