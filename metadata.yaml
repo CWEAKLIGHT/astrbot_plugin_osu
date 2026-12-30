@@ -1,7 +1,7 @@
 name: astrbot_plugin_osu
 display_name: osu! 二次元高颜值查分
 desc: 轻量高颜值 osu! 查分插件，内置 5 套日夜双主题通透玻璃面板（单成绩大卡、玩家档案卡、BP画廊、谱面模拟PP与全难度ID、多人房开歌视奸），基于 rosu-pp-py 精确算 PP 与真实难度曲线，支持官服 Bancho 与 ppy.sb / g0v0 私服。
-help: 发送 !osu 查看 8 个核心查分指令（!bind / !info / !re / !pr / !bp / !score / !map / !mp），支持 ! / ！ / / 前缀与 :0~:3 模式、&sb / &gu 私服后缀。
+help: 发送 !help 或 !osu 查看指令速查卡（!bind / !info / !re / !pr / !bp / !score / !map / !mp / !gamemode），仅支持中英文 ! / ！ 前缀与 :0~:3 模式、&sb / &gu 私服后缀。
 version: v1.0.0
 author: Cweak
 repo: https://github.com/CWEAKLIGHT/astrbot_plugin_osu

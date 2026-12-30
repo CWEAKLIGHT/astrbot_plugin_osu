@@ -1,6 +1,6 @@
 """astrbot_plugin_osu — 轻量高颜值 osu! 查分插件 (AstrBot 4.x)
 
-8 个核心主指令（支持 ! / ！ / / 前缀 + YumuBot 兼容别名）：
+8 个核心主指令（仅支持中英文 ! / ！ 前缀 + YumuBot 兼容别名）：
   1. !bind   — 绑定 osu! 账号（支持默认模式与私服）
   2. !info   — 玩家个人档案卡（Panel 02）
   3. !re     — 最近游玩成绩大卡，含 Fail（Panel 01）
@@ -62,7 +62,7 @@ def _resolve_data_dir() -> Path:
 
 
 HELP_TEXT = """【osu! 查分插件 · 指令速查】
-支持前缀：! / ！ / /（帮助可用 !help 或 !osu）
+支持前缀：! / ！（帮助可用 !help 或 !osu）
 
 1. !bind <用户名/UID> [:模式] [&sb|&gu]   绑定账号（!unbind 解绑）
 2. !info [玩家/@群友]                     玩家个人档案卡

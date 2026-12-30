@@ -1,6 +1,6 @@
 """Command and argument parser compatible with YumuBot / osu! chat habits.
 
-Supports prefixes: `!`, `！`, `/`
+Supports prefixes: `!`, `！` (both EN/CN exclamation marks; `/` is intentionally ignored to avoid conflicts with other AstrBot plugins)
 Supports 8 main commands (+ help entry `osu` + `unbind`):
   bind, info, re, pr, bp, score, map, mp, osu
 Supports universal modifiers anywhere in arguments:
@@ -101,7 +101,7 @@ SERVER_ALIASES: dict[str, str] = {
 # Known 3-char mods so `+HDDTSV2` splits cleanly
 THREE_CHAR_MODS = {"SV2"}
 
-RE_CMD_HEAD = re.compile(r"^[!！/]([a-zA-Z]+)(.*)$", re.DOTALL)
+RE_CMD_HEAD = re.compile(r"^[!！]([a-zA-Z]+)(.*)$", re.DOTALL)
 RE_MODE_TOKEN = re.compile(r"^[:：](0|1|2|3|osu|std|standard|taiko|catch|ctb|fruits|mania)$", re.I)
 RE_SERVER_TOKEN = re.compile(r"^&([a-zA-Z0-9_]+)$")
 RE_MOD_SPEED = re.compile(r"^(DT|NC|HT|DC)\(([0-9]+(?:\.[0-9]+)?)\)$", re.I)
@@ -200,10 +200,6 @@ def parse_command(text: str) -> ParsedCommand | None:
 
     raw_cmd = m.group(1).lower()
     rest = m.group(2)
-
-    # Keep `/help` free for AstrBot's built-in global help; only handle `!help` / `！help`
-    if raw_cmd == "help" and stripped.startswith("/"):
-        return None
 
     # Normalize full-width / half-width colon with optional spaces for mode modifiers:
     # e.g. `!bp: 3`, `!bp： 3`, `!bp : 3`, `!bp ： mania`, `!bp:3&sb`, `!bp&sb： 3` (never touches `https://`)
