@@ -205,6 +205,13 @@ def parse_command(text: str) -> ParsedCommand | None:
     if raw_cmd == "help" and stripped.startswith("/"):
         return None
 
+    # Normalize full-width / half-width colon with optional spaces for mode modifiers:
+    # e.g. `!bp: 3`, `!bp： 3`, `!bp : 3`, `!bp ： mania`, `!bp:3&sb`, `!bp&sb： 3` (never touches `https://`)
+    mode_pat = r"(0|1|2|3|osu|std|standard|taiko|catch|ctb|fruits|mania)"
+    rest = re.sub(rf"^[:：]\s*{mode_pat}(?=\s|&|$)", r" :\1 ", rest, flags=re.I)
+    rest = re.sub(rf"(&[a-zA-Z0-9_]+)[:：]\s*{mode_pat}(?=\s|$)", r"\1 :\2 ", rest, flags=re.I)
+    rest = re.sub(rf"(^|\s)[:：]\s*{mode_pat}(?=\s|&|$)", r"\1:\2 ", rest, flags=re.I)
+
     # Support compact attached suffixes right after command word:
     # e.g. `!bp:3`, `!pr&sb`, `!info:1&gu`
     attached_prefix = ""
