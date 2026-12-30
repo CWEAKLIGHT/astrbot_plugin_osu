@@ -1668,6 +1668,208 @@
     color: var(--text-muted);
   }
   .mp-song-item.is-now .mp-song-bid { color: var(--accent); }
+
+  /* ==========================================================================
+     9. 面板六：HELP 指令速查帮助卡 (1080 × 自适应)
+     ========================================================================== */
+  .card-help { display: flex; flex-direction: column; }
+  .help-hero {
+    position: relative;
+    padding: 24px 30px 22px;
+    background: linear-gradient(125deg, rgba(255, 94, 156, 0.16) 0%, rgba(56, 189, 248, 0.15) 55%, rgba(167, 139, 250, 0.16) 100%);
+    border-bottom: 1px solid var(--card-outline);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    overflow: hidden;
+  }
+  [data-theme="dark-anime"] .help-hero {
+    background: linear-gradient(125deg, rgba(255, 102, 171, 0.22) 0%, rgba(56, 189, 248, 0.18) 55%, rgba(139, 92, 246, 0.22) 100%);
+  }
+  .help-hero-ring {
+    position: absolute;
+    right: -30px;
+    top: -45px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 2px dashed var(--accent);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .help-title-wrap { position: relative; z-index: 2; }
+  .help-badges { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .help-title {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+  .help-subtitle {
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .help-hero-chips {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .help-stat-pill {
+    border-radius: 14px;
+    padding: 9px 15px;
+    text-align: center;
+  }
+  .help-stat-pill .k { font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+  .help-stat-pill .v { font-size: 16px; font-weight: 900; color: var(--text-primary); margin-top: 2px; }
+  .help-stat-pill .v.accent { color: var(--accent); }
+
+  .help-body {
+    position: relative;
+    z-index: 10;
+    padding: 20px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .help-cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .help-cmd-card {
+    border-radius: 16px;
+    padding: 13px 16px 13px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+    overflow: hidden;
+  }
+  .help-cmd-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cmd-accent, var(--accent));
+  }
+  .help-cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .help-cmd-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .help-cmd-name {
+    font-family: var(--font-num);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cmd-accent, var(--accent));
+  }
+  .help-cmd-aliases {
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .help-cmd-panel-tag {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--card-surface-subtle);
+    border: 1px solid var(--card-outline);
+    color: var(--text-secondary);
+  }
+  .help-cmd-desc {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .help-cmd-ex {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    background: var(--card-surface-subtle);
+    border: 1px solid var(--card-outline);
+    font-family: var(--font-num);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .help-cmd-ex span {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .help-mods-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .help-tip-card {
+    border-radius: 16px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .help-tip-head {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .help-tip-head::before {
+    content: "";
+    width: 4px;
+    height: 14px;
+    border-radius: 4px;
+    background: var(--tip-accent, var(--accent));
+  }
+  .help-tip-body {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .help-code {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--card-surface-subtle);
+    border: 1px solid var(--card-outline);
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 1px;
+  }
   html, body {
     margin: 0;
     padding: 0;

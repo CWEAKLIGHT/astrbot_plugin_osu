@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block card %}
+<div class="osu-card card-help" id="cardHelp">
+  <div class="anime-stripe"></div>
+  <div class="dot-pattern"></div>
+
+  <div class="help-hero">
+    <div class="help-hero-ring"></div>
+    <div class="help-title-wrap">
+      <div class="help-badges">
+        <span class="pill pill-server-bancho">● 官服 / 私服通用</span>
+        <span class="pill pill-mode">前缀 ! / ！ / /</span>
+        <span class="pill pill-status-ranked">8 大核心指令</span>
+      </div>
+      <div class="help-title">osu! 查分插件 · 指令速查</div>
+      <div class="help-subtitle">五套日夜双主题玻璃面板 · rosu-pp 精准算分与真实难度曲线</div>
+    </div>
+    <div class="help-hero-chips">
+      <div class="help-stat-pill glass-strong">
+        <div class="k">当前主题</div>
+        <div class="v accent">{{ theme_cn }}</div>
+      </div>
+      <div class="help-stat-pill glass-strong">
+        <div class="k">版本</div>
+        <div class="v num">v1.0.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-body">
+    <div class="help-cmd-grid">
+      {% for c in commands %}
+      <div class="help-cmd-card glass-strong" style="--cmd-accent:{{ c.accent }};">
+        <div class="help-cmd-top">
+          <div class="help-cmd-head">
+            <span class="help-cmd-name">{{ c.name }}</span>
+            <span class="help-cmd-aliases">{{ c.aliases }}</span>
+          </div>
+          <span class="help-cmd-panel-tag">{{ c.panel }}</span>
+        </div>
+        <div class="help-cmd-desc">{{ c.desc }}</div>
+        <div class="help-cmd-ex"><span>示例</span>{{ c.example }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="help-mods-footer">
+      <div class="help-tip-card glass-strong" style="--tip-accent:#38bdf8;">
+        <div class="help-tip-head">切换模式后缀</div>
+        <div class="help-tip-body">
+          任意指令后可附加 <span class="help-code">:0</span> std · <span class="help-code">:1</span> taiko · <span class="help-code">:2</span> catch · <span class="help-code">:3</span> mania（如 <span class="help-code">!bp:3</span>），亦可用 <span class="help-code">!osu mode 0~3</span> 设默认。
+        </div>
+      </div>
+
+      <div class="help-tip-card glass-strong" style="--tip-accent:#ff5e9c;">
+        <div class="help-tip-head">私服与 Mod 修饰</div>
+        <div class="help-tip-body">
+          <span class="help-code">&amp;sb</span> ppy.sb · <span class="help-code">&amp;gu</span> 咕哦服，不写默认官服。<span class="help-code">+HDDT</span> 模拟或筛选 Mod（官服 RX 封印不计 PP，私服正常计）。
+        </div>
+      </div>
+
+      <div class="help-tip-card glass-strong" style="--tip-accent:#a855f7;">
+        <div class="help-tip-head">主题与懒人复用</div>
+        <div class="help-tip-body">
+          <span class="help-code">!osu theme auto / light / dark</span> 切日夜主题（07:00–18:00 亮、其余暗）；<span class="help-code">!score</span> / <span class="help-code">!map</span> / <span class="help-code">!mp</span> 省参自动沿用上一条。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

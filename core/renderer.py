@@ -994,3 +994,78 @@ class PanelRenderer:
         }
         html = self.env.get_template("mp.html").render(**ctx)
         return await self.render_html_to_png(html, "#cardMp")
+
+    async def render_help_card(self, *, theme: str) -> bytes:
+        commands = [
+            {
+                "name": "!bind",
+                "aliases": "!unbind 解绑",
+                "panel": "账号绑定",
+                "desc": "绑定自己的 osu! 账号，支持顺手指定默认模式或私服",
+                "example": "!bind CweakLIghT  /  !bind 用户名 &sb",
+                "accent": "#38bdf8",
+            },
+            {
+                "name": "!info",
+                "aliases": "!i · !me · !ymi",
+                "panel": "玩家档案卡",
+                "desc": "查看玩家主页背景、KPI、90 天排名趋势与 Top 3 成绩",
+                "example": "!info  /  !info @群友  /  !info 用户名",
+                "accent": "#ff5e9c",
+            },
+            {
+                "name": "!re",
+                "aliases": "!r · !rs",
+                "panel": "单成绩大卡",
+                "desc": "查询最近游玩记录（包含 Fail，支持指定倒数第 N 把）",
+                "example": "!re  /  !re 2  /  !re @群友",
+                "accent": "#f43f5e",
+            },
+            {
+                "name": "!pr",
+                "aliases": "!p · !ympr",
+                "panel": "单成绩大卡",
+                "desc": "查询最近通关 Pass 成绩（自动过滤 Fail 记录）",
+                "example": "!pr  /  !pr 3  /  !pr 用户名",
+                "accent": "#10b981",
+            },
+            {
+                "name": "!bp",
+                "aliases": "!b · !ymbp",
+                "panel": "BP 画廊 / 单条",
+                "desc": "默认看 Top 10 画廊；带单号看大卡，带区间翻页",
+                "example": "!bp  /  !bp 1  /  !bp 11-20  /  !bp p2",
+                "accent": "#f59e0b",
+            },
+            {
+                "name": "!score",
+                "aliases": "!s · !sc",
+                "panel": "单成绩大卡",
+                "desc": "查询指定谱面上的个人最好成绩，可按 +Mod 筛选",
+                "example": "!score 2316176  /  !s 339055 +HDDT",
+                "accent": "#8b5cf6",
+            },
+            {
+                "name": "!map",
+                "aliases": "!m · !ymm",
+                "panel": "谱面预测卡",
+                "desc": "查看谱面模拟 PP、真实难度曲线与同谱集全部难度 ID",
+                "example": "!map 339055 +HDDT  /  !map 谱面链接",
+                "accent": "#0ea5e9",
+            },
+            {
+                "name": "!mp",
+                "aliases": "!match · !room",
+                "panel": "多人房视奸",
+                "desc": "视奸多人房开歌歌单（STB 填房间 ID，Lazer 填链接）",
+                "example": "!mp 116845234  /  !mp Lazer房间链接",
+                "accent": "#ec4899",
+            },
+        ]
+        ctx = {
+            "theme": theme,
+            "theme_cn": "晴空学园" if theme == "light-anime" else "夜色星穹",
+            "commands": commands,
+        }
+        html = self.env.get_template("help.html").render(**ctx)
+        return await self.render_html_to_png(html, "#cardHelp")

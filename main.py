@@ -271,7 +271,17 @@ class OsuLookupPlugin(Star):
 
         try:
             if parsed.cmd == "osu":
-                yield event.plain_result(self._handle_osu_meta(parsed, sender_key))
+                reply_txt = self._handle_osu_meta(parsed, sender_key)
+                if reply_txt is not None:
+                    yield event.plain_result(reply_txt)
+                    return
+                try:
+                    png = await self.renderer.render_help_card(theme=theme)
+                    img_path = self._save_temp_png(png)
+                    yield event.chain_result([Comp.Image.fromFileSystem(img_path)])
+                except Exception as e:
+                    logger.warning(f"[astrbot_plugin_osu] 帮助图渲染降级为文本: {e}")
+                    yield event.plain_result(HELP_TEXT)
                 return
 
             if parsed.cmd == "bind":
@@ -315,7 +325,7 @@ class OsuLookupPlugin(Star):
     # ------------------------------------------------------------------ #
     # Command handlers
     # ------------------------------------------------------------------ #
-    def _handle_osu_meta(self, parsed: ParsedCommand, sender_key: str) -> str:
+    def _handle_osu_meta(self, parsed: ParsedCommand, sender_key: str) -> str | None:
         args = [a.lower() for a in parsed.sub_args]
         if len(args) >= 2 and args[0] in ("theme", "主题"):
             val = args[1]
@@ -335,7 +345,7 @@ class OsuLookupPlugin(Star):
             self.storage.update_prefs(sender_key, default_mode=mode)
             return f"已将你的默认查询模式设为 {MODE_DISPLAY.get(mode, mode)}。"
 
-        return HELP_TEXT
+        return None
 
     async def _handle_bind(self, parsed: ParsedCommand, sender_key: str) -> str:
         if not parsed.target_user:
