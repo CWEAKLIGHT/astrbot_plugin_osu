@@ -618,7 +618,7 @@ class PanelRenderer:
                 page = await context.new_page()
                 await page.set_content(html, wait_until="load", timeout=15000)
                 card = page.locator(selector).first
-                png = await card.screenshot(type="png")
+                png = await card.screenshot(type="png", omit_background=True)
                 self._last_used = time.monotonic()
                 return png
             finally:
@@ -649,21 +649,30 @@ class PanelRenderer:
 
         is_failed = (not score.passed) or score.rank.upper() == "F"
         rank_grade = "F" if is_failed else score.rank.upper()
+        max_c = pp_res.max_combo or bm.max_combo
+        combo_pct = min(100.0, (score.max_combo / max_c) * 100.0) if max_c > 0 else 100.0
+        true_fc = (
+            (not is_failed)
+            and score.n_miss == 0
+            and (
+                score.is_perfect
+                or (max_c > 0 and score.max_combo >= max(1, max_c - 10))
+                or (max_c <= 0 and rank_grade in ("X", "XH", "S", "SH"))
+            )
+        )
+
         if is_failed:
             pct = 0
             if pp_res.total_objects > 0:
                 pct = min(99, round(judge_total / pp_res.total_objects * 100))
             status_tag_cls = "is-fail"
             status_tag_text = f"未通关 · {pct}%" if pct > 0 else "未通关"
-        elif score.is_fc:
+        elif true_fc:
             status_tag_cls = ""
             status_tag_text = "全连 FC"
         else:
             status_tag_cls = "is-pass"
             status_tag_text = "已通关"
-
-        max_c = pp_res.max_combo or bm.max_combo
-        combo_pct = min(100.0, (score.max_combo / max_c) * 100.0) if max_c > 0 else 100.0
 
         pp_val = max(0.0, pp_res.pp)
         pp_int = f"{int(pp_val)}"
