@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block card %}
+<div class="osu-card card-map" id="cardMap">
+  <div class="anime-stripe"></div>
+  <div class="dot-pattern"></div>
+
+  <div class="map-poster">
+    <div class="map-poster-bg" style="background-image:url('{{ cover_uri }}');"></div>
+    <div class="map-poster-scrim"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill pill-status-ranked" style="background:rgba(16,185,129,0.28);color:#6ee7b7;backdrop-filter:blur(6px);">{{ status_cn }}</span>
+      <span class="pill pill-star" style="--star-bg:{{ diff.bg }};--star-border:{{ diff.star_border }};--star-text:{{ diff.star_text }};--star-shadow:{{ diff.star_shadow }};">★ {{ stars_text }}</span>
+    </div>
+    <div>
+      <div class="map-poster-strain" style="--diff-bg:{{ diff.bg }};--diff-border:{{ diff.border }};--diff-text:{{ diff.text }};">
+        <div class="map-preview-top">
+          <span style="font-weight:800;letter-spacing:0.06em;font-size:11.5px;">难度曲线</span>
+          <span class="num" style="opacity:0.9;font-size:11px;font-weight:800;">★ {{ stars_text }} 难度分布</span>
+        </div>
+        <svg viewBox="0 0 340 58" style="width:100%;height:58px;">
+          <defs>
+            <linearGradient id="mapStrainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="{{ diff.fill }}" stop-opacity="{{ diff.stop_top_opacity }}" />
+              <stop offset="100%" stop-color="{{ diff.fill }}" stop-opacity="0.04" />
+            </linearGradient>
+          </defs>
+          <path d="{{ strain_area }}" fill="url(#mapStrainGrad)" />
+          <path d="{{ strain_line }}" fill="none" stroke="{{ diff.line }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-detail">
+    <div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <span class="pill pill-mode">{{ mode_label }}</span>
+        <span class="pill pill-mode num" style="font-size:11.5px;color:var(--text-muted);">#{{ bid }}</span>
+        {% if sid %}<span class="pill pill-mode num" style="font-size:11.5px;color:var(--text-muted);">s/{{ sid }}</span>{% endif %}
+      </div>
+      <div class="map-title">{{ title }}</div>
+      <div class="map-sub">
+        <span class="diff-pill">[{{ version }}]</span>
+        <span>谱师 {{ creator }}</span>
+      </div>
+    </div>
+
+    <!-- 谱面基础四项数据（位于 Mod 上方） -->
+    <div class="map-stats-pills">
+      <div class="stat-mini"><span>BPM</span>{{ bpm_text }}</div>
+      <div class="stat-mini"><span>时长</span>{{ len_text }}</div>
+      <div class="stat-mini"><span>满连</span>{{ max_combo_text }}</div>
+      <div class="stat-mini"><span>物件</span>{{ total_objects }}</div>
+    </div>
+
+    <!-- 纯开启 Mod 徽章组 -->
+    <div class="map-active-mods">
+      {% if active_mods %}
+        {% for m in active_mods %}
+        <span class="map-mod-pill mod-EXTRA mod-{{ m.code }}">{{ m.code }}{% if m.sub %}<small>{{ m.sub }}</small>{% endif %}</span>
+        {% endfor %}
+      {% else %}
+        <span class="map-mod-pill map-mod-nm">NM · 无 Mod</span>
+      {% endif %}
+    </div>
+
+    <!-- 4 档模拟 PP 预测卡（紧跟 Mod 下方） -->
+    <div class="pp-table-grid">
+      <div class="pp-sim-card" style="--sim-accent:#64748b;"><div class="pp-sim-acc">95% 全连</div><div class="pp-sim-val">{{ pp_95 }}<small style="font-size:12px;">pp</small></div></div>
+      <div class="pp-sim-card" style="--sim-accent:#38bdf8;"><div class="pp-sim-acc">98% 全连</div><div class="pp-sim-val">{{ pp_98 }}<small style="font-size:12px;">pp</small></div></div>
+      <div class="pp-sim-card" style="--sim-accent:#a855f7;"><div class="pp-sim-acc">99% 全连</div><div class="pp-sim-val">{{ pp_99 }}<small style="font-size:12px;">pp</small></div></div>
+      <div class="pp-sim-card ss" style="--sim-accent:#f59e0b;"><div class="pp-sim-acc">100% 满分</div><div class="pp-sim-val">{{ pp_100 }}<small style="font-size:12px;">pp</small></div></div>
+    </div>
+
+    <!-- 加大字号的四维属性条 -->
+    <div class="attr-list">
+      {% for r in attr_rows %}
+      <div class="attr-row">
+        <div class="attr-name">{{ r.name }}</div>
+        <div class="attr-bar"><div class="attr-fill" style="width:{{ r.pct }}%;background:{{ r.bar_bg }};"></div></div>
+        <div class="attr-val" {% if r.val_color %}style="color:{{ r.val_color }};"{% endif %}>{{ r.val_text }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- 同谱面集其他难度（2列，多难度自动向下延伸） -->
+    {% if diffs %}
+    <div class="map-diffs-section">
+      <div class="map-diffs-head">
+        <div class="map-diffs-title">同谱面集其他难度</div>
+        <div class="map-diffs-sub">共 {{ diffs|length }} 个难度{% if sid %} · s/{{ sid }}{% endif %}</div>
+      </div>
+      <div class="map-diffs-grid">
+        {% for d in diffs %}
+        <div class="map-diff-item {{ 'is-current' if d.is_current else '' }}">
+          <span class="diff-sr-badge" style="--ds-bg:{{ d.style.bg }};--ds-border:{{ d.style.star_border }};--ds-text:{{ d.style.star_text }};">★ {{ d.stars_text }}</span>
+          <span class="diff-ver">{{ d.version }}</span>
+          <span class="diff-bid">#{{ d.bid }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

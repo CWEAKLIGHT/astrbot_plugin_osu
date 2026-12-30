@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block card %}
+<div class="osu-card card-info" id="cardInfo">
+  <div class="anime-stripe"></div>
+  <div class="dot-pattern"></div>
+  <div class="info-hero">
+    <div class="info-hero-bg" style="background-image:url('{{ cover_uri }}');"></div>
+    <div class="info-hero-fade"></div>
+    <div class="info-hero-content">
+      <div style="display:flex;gap:8px;">
+        <span class="pill {{ server_pill_cls }}">{{ server_label }}</span>
+        <span class="pill pill-mode">{{ mode_label }}</span>
+      </div>
+      <div class="info-profile-row">
+        <img class="avatar-lg" src="{{ avatar_uri }}" alt="avatar" />
+        <div>
+          <div class="info-username">
+            <span>{{ username }}</span>
+            <div class="flag-svg-box">{{ flag_svg | safe }}</div>
+          </div>
+          <div class="info-bio-line">
+            <span>UID {{ uid }}</span>
+            {% if peak_rank %}<span>·</span><span>历史最高 <b class="num">{{ peak_rank }}</b></span>{% endif %}
+            {% if join_date %}<span>·</span><span>注册于 {{ join_date }}</span>{% endif %}
+          </div>
+          <div class="level-bar-wrap">
+            <span class="level-pill">Lv.{{ level }}</span>
+            <div class="level-track"><div class="level-fill" style="width:{{ level_progress }}%;"></div></div>
+            <span class="num info-level-pct">{{ level_progress }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-body">
+    <div class="kpi-strip">
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">全球排名</div>
+        <div class="kpi-val num">{{ global_rank }}</div>
+        <div class="kpi-sub" style="color:{{ rank_delta_color }};font-weight:700;">{{ rank_delta_text }}</div>
+      </div>
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">地区排名</div>
+        <div class="kpi-val num">{{ country_rank }}</div>
+        <div class="kpi-sub">{{ country_label }}</div>
+      </div>
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">表现分 PP</div>
+        <div class="kpi-val accent num">{{ pp_text }}</div>
+        <div class="kpi-sub">加权总计</div>
+      </div>
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">综合准度</div>
+        <div class="kpi-val num">{{ acc_text }}</div>
+        <div class="kpi-sub">平均准确率</div>
+      </div>
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">游玩次数</div>
+        <div class="kpi-val num">{{ play_count }}</div>
+        <div class="kpi-sub">{{ total_hits_text }}</div>
+      </div>
+      <div class="kpi-card glass-strong">
+        <div class="kpi-label">游玩时长</div>
+        <div class="kpi-val num">{{ play_time_h }}</div>
+        <div class="kpi-sub">{{ play_time_sub }}</div>
+      </div>
+    </div>
+
+    <div class="info-lower">
+      <div class="chart-panel glass-strong">
+        <div class="section-head">
+          <div class="section-title">90 天排名趋势</div>
+          <span class="corner-kicker">{{ rank_range_text }}</span>
+        </div>
+        <svg viewBox="0 0 540 130" style="width:100%;height:126px;">
+          <defs>
+            <linearGradient id="rankFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff5e9c" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#ff5e9c" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="4 4">
+            <line x1="0" y1="26" x2="540" y2="26" />
+            <line x1="0" y1="68" x2="540" y2="68" />
+            <line x1="0" y1="110" x2="540" y2="110" />
+          </g>
+          <path d="{{ rank_area }}" fill="url(#rankFill)" />
+          <path d="{{ rank_line }}" fill="none" stroke="#ff5e9c" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="{{ rank_last_x }}" cy="{{ rank_last_y }}" r="6.5" fill="#fff" stroke="#ff5e9c" stroke-width="3.2" />
+          <circle cx="{{ rank_last_x }}" cy="{{ rank_last_y }}" r="3" fill="#ff5e9c" />
+        </svg>
+        <div class="grade-row">
+          <div class="grade-pill" style="--g-accent:#38bdf8;"><div class="g-tag">SSH</div><div class="g-num">{{ grades.ssh }}</div></div>
+          <div class="grade-pill" style="--g-accent:#eab308;"><div class="g-tag">SS</div><div class="g-num">{{ grades.ss }}</div></div>
+          <div class="grade-pill" style="--g-accent:#64748b;"><div class="g-tag">SH</div><div class="g-num">{{ grades.sh }}</div></div>
+          <div class="grade-pill" style="--g-accent:#f59e0b;"><div class="g-tag">S</div><div class="g-num">{{ grades.s }}</div></div>
+          <div class="grade-pill" style="--g-accent:#10b981;"><div class="g-tag">A</div><div class="g-num">{{ grades.a }}</div></div>
+        </div>
+      </div>
+
+      <div class="top3-panel glass-strong">
+        <div class="section-head"><div class="section-title">TOP 3 代表成绩</div></div>
+        <div class="top3-list">
+          {% for b in top3 %}
+          <div class="top3-item">
+            <img class="top3-thumb" src="{{ b.cover_uri }}" alt="bg" />
+            <div class="top3-meta">
+              <div class="top3-title">{{ b.title }}</div>
+              <div class="top3-sub">[{{ b.diff }}] · ★{{ b.star }} · +{{ b.mods_str }}</div>
+            </div>
+            <div class="top3-pp">
+              <span class="top3-pp-val num">{{ b.pp }}<small style="font-size:11px;font-weight:700;">pp</small></span>
+              <span class="top3-pp-slash">/</span>
+              <span class="top3-pp-acc num">{{ b.acc }}</span>
+            </div>
+          </div>
+          {% endfor %}
+          {% if not top3 %}
+          <div style="text-align:center;color:var(--text-muted);font-size:13px;padding:24px 0;">暂无最佳成绩记录</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

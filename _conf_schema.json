@@ -1,0 +1,71 @@
+{
+  "client_id": {
+    "description": "osu! API v2 Client ID",
+    "hint": "前往 https://osu.ppy.sh/home/account/edit#oauth 新建 OAuth 应用获取（不需要回调服务，填任意 Callback URL 即可）",
+    "obvious_hint": true,
+    "type": "int",
+    "default": 0
+  },
+  "client_secret": {
+    "description": "osu! API v2 Client Secret",
+    "hint": "OAuth 应用对应的 Client Secret；未填写时 info/bp/re/pr/map 会尝试公开页降级，!score 与 !mp 必须填写",
+    "obvious_hint": true,
+    "type": "string",
+    "default": ""
+  },
+  "theme_mode": {
+    "description": "默认面板主题模式",
+    "hint": "auto：北京时间 07:00–18:00 晴空学园亮色，其余时段夜色星穹暗色；light：固定晴空学园；dark：固定夜色星穹",
+    "type": "string",
+    "options": ["auto", "light", "dark"],
+    "default": "auto"
+  },
+  "proxy": {
+    "description": "HTTP/SOCKS 代理地址（可选）",
+    "hint": "留空则直连；如服务器访问 osu.ppy.sh 不稳定，可填 http://127.0.0.1:7890",
+    "type": "string",
+    "default": ""
+  },
+  "device_scale_factor": {
+    "description": "图片渲染清晰度倍率",
+    "hint": "2.0 为高清 2x（推荐），低配机器可调至 1.5 节省带宽与内存",
+    "type": "float",
+    "default": 2.0
+  },
+  "browser_idle_seconds": {
+    "description": "Playwright 空闲自动释放秒数",
+    "hint": "超过该时间无查分请求时自动关闭 Chromium 进程释放约 200MB 内存，下次查分自动秒起",
+    "type": "int",
+    "default": 300
+  },
+  "sb_api_base": {
+    "description": "ppy.sb 私服 API 地址（&sb）",
+    "hint": "默认 https://api.ppy.sb/v1，可根据实际可用域名调整",
+    "type": "string",
+    "default": "https://api.ppy.sb/v1"
+  },
+  "gu_api_base": {
+    "description": "g0v0 咕哦服 API 地址（&gu）",
+    "hint": "默认 https://lazer-api.g0v0.top/api/v2",
+    "type": "string",
+    "default": "https://lazer-api.g0v0.top/api/v2"
+  },
+  "gu_token": {
+    "description": "g0v0 咕哦服访问令牌（可选）",
+    "hint": "若咕哦服接口需要 Bearer Token 可填于此，否则留空",
+    "type": "string",
+    "default": ""
+  },
+  "max_osu_cache": {
+    "description": ".osu 谱面本地缓存上限（个）",
+    "hint": "用于 rosu-pp-py 离线精确计算 PP 与真实难度曲线，500 个约占 12MB 磁盘",
+    "type": "int",
+    "default": 500
+  },
+  "max_img_cache": {
+    "description": "曲绘与头像缓存上限（张）",
+    "hint": "自动按比例缩放缓存以加快出图速度，250 张约占 25MB 磁盘",
+    "type": "int",
+    "default": 250
+  }
+}

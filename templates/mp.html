@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block card %}
+<div class="osu-card card-mp" id="cardMp">
+  <div class="anime-stripe"></div>
+  <div class="dot-pattern"></div>
+
+  <div class="mp-banner">
+    <div class="mp-banner-bg" style="background-image:url('{{ hero_cover_uri }}');"></div>
+    <div class="mp-banner-fade"></div>
+    <div class="mp-banner-inner">
+      <div class="mp-banner-left">
+        <div class="mp-badges-row">
+          <span class="pill pill-server-bancho">● 官服</span>
+          <span class="pill-client {{ 'pill-client-lazer' if is_lazer else 'pill-client-stb' }}">{{ '◆ LAZER' if is_lazer else '■ STB' }}</span>
+          <span class="pill pill-mp-id">{{ 'ROOM' if is_lazer else 'MP' }} #{{ room_id }}</span>
+          <span class="pill {{ 'pill-mp-live' if is_live else 'pill-mp-ended' }}">{{ '● 进行中' if is_live else '已结束' }}</span>
+        </div>
+        <div class="mp-room-name">{{ room_name }}</div>
+      </div>
+      <div class="mp-count-chip glass-strong">
+        <div class="kpi-label">房间歌单</div>
+        <div class="num">{{ songs|length }} <small style="font-size:13px;font-weight:800;">首</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mp-songs-grid">
+    {% for s in songs %}
+    <div class="mp-song-item {{ 'is-now' if s.is_current else '' }}">
+      <div class="bp-item-bg" style="background-image:url('{{ s.cover_uri }}');"></div>
+      <div class="bp-thumb-wrap">
+        <div class="bp-thumb-blur" style="background-image:url('{{ s.cover_uri }}');"></div>
+        <img src="{{ s.cover_uri }}" alt="thumb" />
+        <span class="bp-idx {{ 'mp-song-badge-now' if s.is_current else '' }}">{{ '正在开' if s.is_current else '#' ~ s.index }}</span>
+      </div>
+      <div class="mp-song-info">
+        <div class="mp-song-title">{{ s.title }}</div>
+        <div class="mp-song-diff">[{{ s.version }}]{% if s.creator %} · {{ s.creator }}{% endif %}</div>
+        <div class="mp-song-meta">
+          {% if s.mods %}
+            {% for m in s.mods %}<span class="mini-mod mod-EXTRA mod-{{ m }}">{{ m }}</span>{% endfor %}
+          {% else %}
+            <span style="opacity:0.75;">NM</span>
+          {% endif %}
+          {% if s.len_text %}<span>·</span><span class="num">{{ s.len_text }}</span>{% endif %}
+          {% if s.bpm_text %}<span>·</span><span class="num">BPM {{ s.bpm_text }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="mp-song-right">
+        <div class="bp-divider"></div>
+        <div class="mp-song-sr-col">
+          <span class="diff-sr-badge" style="font-size:13px;padding:4px 9px;--ds-bg:{{ s.style.bg }};--ds-border:{{ s.style.star_border }};--ds-text:{{ s.style.star_text }};">★ {{ s.stars_text }}</span>
+          <span class="mp-song-bid">#{{ s.bid }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% if not songs %}
+    <div style="grid-column:1 / -1;text-align:center;color:var(--text-muted);font-size:14px;padding:28px 0;">该房间目前还没有开过谱面。</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

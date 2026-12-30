@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block card %}
+<div class="osu-card card-score" id="cardScore">
+  <div class="anime-stripe"></div>
+  <div class="score-bg" style="background-image:url('{{ bg_uri }}');"></div>
+  <div class="score-overlay"></div>
+  <div class="dot-pattern"></div>
+
+  <div class="score-inner">
+    <!-- 顶栏 -->
+    <div class="score-header">
+      <div class="score-title-box">
+        <div class="score-badges-row">
+          <span class="pill {{ server_pill_cls }}">{{ server_label }}</span>
+          <span class="pill pill-mode">{{ mode_label }}</span>
+          <span class="pill pill-status-ranked">{{ status_cn }}</span>
+        </div>
+        <div class="score-title">{{ title }}</div>
+      </div>
+      <div class="score-right-meta">
+        <span class="pill pill-star" style="--star-bg:{{ diff.bg }};--star-border:{{ diff.star_border }};--star-text:{{ diff.star_text }};--star-shadow:{{ diff.star_shadow }};">★ {{ stars_text }}</span>
+        <span class="pill-client {{ 'pill-client-lazer' if is_lazer else 'pill-client-stb' }}">{{ '◆ LAZER' if is_lazer else '■ STB' }}</span>
+      </div>
+    </div>
+
+    <!-- 主体双列 -->
+    <div class="score-body">
+      <!-- 左：融合几何 Rank + 大分数/三项 + 五维胶囊 + 16:9全貌曲绘 & 真实难度曲线 -->
+      <div class="score-left-panel glass">
+        <div class="score-hero-row">
+          <div class="rank-geo-slot">{{ rank_svg | safe }}</div>
+          <div class="score-big-stats">
+            <div class="score-val-row">
+              <div class="score-total num">{{ score_text }}</div>
+              <span class="fc-tag {{ status_tag_cls }}">{{ status_tag_text }}</span>
+            </div>
+            <div class="score-metrics-grid">
+              <div class="metric-box">
+                <div class="metric-label">准确率</div>
+                <div class="metric-value num">{{ acc_text }}<small>%</small></div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">最大连击</div>
+                <div class="metric-value num">{{ combo_text }}<small>{% if max_combo_text %}/{{ max_combo_text }}{% else %}x{% endif %}</small></div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">满连占比</div>
+                <div class="metric-value num">{{ combo_pct_text }}<small>%</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 五维等分参数胶囊：CS / AR / OD / HP / BPM -->
+        <div class="score-map-attrs">
+          <div class="attr-chip-row">
+            <div class="attr-chip {{ 'buffed' if attr_buff.cs else '' }}"><span>CS</span>{{ attr.cs }}</div>
+            <div class="attr-chip {{ 'buffed' if attr_buff.ar else '' }}"><span>AR</span>{{ attr.ar }}</div>
+            <div class="attr-chip {{ 'buffed' if attr_buff.od else '' }}"><span>OD</span>{{ attr.od }}</div>
+            <div class="attr-chip {{ 'buffed' if attr_buff.hp else '' }}"><span>HP</span>{{ attr.hp }}</div>
+            <div class="attr-chip {{ 'buffed' if attr_buff.bpm else '' }}"><span>BPM</span>{{ attr.bpm }}</div>
+          </div>
+        </div>
+
+        <!-- 左下双格：16:9 全貌曲绘预览 + 随星级白→黑渐变真实难度曲线 -->
+        <div class="score-map-row">
+          <div class="map-bg-thumb">
+            <div class="map-bg-thumb-blur" style="background-image:url('{{ map_uri }}');"></div>
+            <img src="{{ map_uri }}" alt="beatmap cover" />
+          </div>
+          <div class="map-preview-box" style="--diff-bg:{{ diff.bg }};--diff-border:{{ diff.border }};--diff-text:{{ diff.text }};">
+            <div class="map-preview-top">
+              <span style="font-weight:800;letter-spacing:0.06em;font-size:12px;">难度曲线</span>
+              <span class="num" style="opacity:0.9;font-size:11.5px;font-weight:800;">★ {{ stars_text }} 难度分布</span>
+            </div>
+            <svg viewBox="0 0 360 72" style="width:100%;height:74px;position:relative;z-index:2;">
+              <defs>
+                <linearGradient id="strainGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="{{ diff.fill }}" stop-opacity="{{ diff.stop_top_opacity }}" />
+                  <stop offset="100%" stop-color="{{ diff.fill }}" stop-opacity="0.04" />
+                </linearGradient>
+              </defs>
+              <path d="{{ strain_area }}" fill="url(#strainGrad)" />
+              <path d="{{ strain_line }}" fill="none" stroke="{{ diff.line }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：PP 卡片（支持 Fail / 官服 RX 右上角封印）+ 去行框放大版判定统计 -->
+      <div class="score-right-col">
+        <div class="pp-panel glass-strong {{ 'is-failed' if is_failed else '' }} {{ 'is-rx-unranked' if is_bancho_rx else '' }}">
+          <div class="pp-fail-veil"></div>
+          <div class="pp-rx-overlay">
+            <span class="pp-rx-stamp mod-RX">RX</span>
+          </div>
+          <div class="pp-top">
+            <div class="pp-left-cluster">
+              <div class="pp-main num">
+                <span class="pp-int">{{ pp_int }}</span>
+                <span class="pp-dec">{{ pp_dec }}</span>
+                <span class="pp-unit">pp</span>
+              </div>
+              <span class="pp-slash">/</span>
+              <div class="pp-ref-col">
+                <div class="pp-ref-row"><span>FC</span><b>{{ pp_fc }}</b></div>
+                <div class="pp-ref-row"><span>SS</span><b>{{ pp_ss }}</b></div>
+              </div>
+            </div>
+            <span class="bp-rank-pill" {% if not bp_badge %}style="visibility:hidden;"{% endif %}>{{ bp_badge or 'BP #1' }}</span>
+          </div>
+          <div>
+            <div class="pp-split-bar">
+              <div style="width:{{ split.aim_pct }}%;background:linear-gradient(90deg,#ff5e9c,#fb7185);border-radius:999px;"></div>
+              <div style="width:{{ split.spd_pct }}%;background:linear-gradient(90deg,#38bdf8,#6366f1);border-radius:999px;"></div>
+              <div style="width:{{ split.acc_pct }}%;background:linear-gradient(90deg,#34d399,#10b981);border-radius:999px;"></div>
+            </div>
+            <div class="pp-split-legend">
+              <span>Aim {{ split.aim }}</span>
+              <span>Speed {{ split.spd }}</span>
+              <span>Accuracy {{ split.acc }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="judgement-panel glass-strong">
+          <div class="judge-header">
+            <span class="judge-title">判定统计</span>
+            <span class="judge-total">共 <b>{{ judge_total }}</b> 物件</span>
+          </div>
+          <div class="judge-vlist {{ 'is-compact' if judgements|length > 4 else '' }}">
+            {% for j in judgements %}
+            <div class="judge-vrow">
+              <div class="judge-vlabel">
+                <span class="judge-dot" style="background:{{ j.color }};color:{{ j.color }};"></span>
+                <span class="judge-name">{{ j.name }}</span>
+              </div>
+              <div class="judge-vtrack">
+                <div class="judge-vfill" style="width:{{ j.pct }}%;background:{{ j.color }};"></div>
+              </div>
+              <span class="judge-num num {{ 'is-zero-gold' if j.zero_gold else '' }}">{{ j.val_text }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底栏：396×108 玩家封面身份卡 + 12 格互斥动态 Mod 素描暗幕墙 -->
+    <div class="score-footer">
+      <div class="user-id-card">
+        <div class="user-id-bg" style="background-image:url('{{ user_cover_uri }}');"></div>
+        <div class="user-id-veil"></div>
+        <div class="user-id-top">
+          <div class="user-id-pp num">{{ user_pp_text }}<small>PP</small></div>
+          <div class="user-id-acc num">{{ user_acc_text }}<small>ACC</small></div>
+          <div class="flag-svg-box">{{ flag_svg | safe }}</div>
+        </div>
+        <div class="user-id-bottom">
+          <img class="avatar-user-card" src="{{ user_avatar_uri }}" alt="avatar" />
+          <div class="user-id-name">{{ username }}</div>
+        </div>
+      </div>
+
+      <div class="mods-wall">
+        {% for m in mod_slots %}
+        <div class="mod-tile mod-EXTRA mod-{{ m.code }} {{ 'is-active' if m.active else '' }}">
+          {{ m.code }}{% if m.active and m.sub %}<small>{{ m.sub }}</small>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="mods-wall-veil"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

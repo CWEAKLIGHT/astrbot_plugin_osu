@@ -1,0 +1,22 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Plugin runtime data & local test artifacts
+data/
+tmp/
+*.db
+*.db-shm
+*.db-wal
+*.png
+
+# Local UI workbench & preview assets (kept locally only, not pushed to plugin repo)
+design/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
