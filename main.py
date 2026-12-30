@@ -74,7 +74,7 @@ HELP_TEXT = """【osu! 查分插件 · 指令速查】
 8. !mp [STB房间ID | Lazer房间链接]        视奸多人房开歌列表
 
 通用后缀（可任意组合）：
-· 切模式：:0 (std) / :1 (taiko) / :2 (catch) / :3 (mania)
+· 切模式：:0 (std) / :1 (taiko) / :2 (catch) / :3 (mania)，或 !gamemode 0~3（短名 !gm）
 · 切私服：&sb (ppy.sb) / &gu (咕哦服)，不写默认官服
 · 切主题：!osu theme auto（日间亮/夜间暗）| light | dark"""
 
@@ -284,6 +284,10 @@ class OsuLookupPlugin(Star):
                     yield event.plain_result(HELP_TEXT)
                 return
 
+            if parsed.cmd == "gamemode":
+                yield event.plain_result(self._handle_gamemode(parsed, sender_key))
+                return
+
             if parsed.cmd == "bind":
                 msg = await self._handle_bind(parsed, sender_key)
                 yield event.plain_result(msg)
@@ -340,12 +344,34 @@ class OsuLookupPlugin(Star):
                 return "已固定你的个人主题为【夜色星穹（暗色）】。"
             return "可选主题：auto（日夜自动） / light（晴空学园） / dark（夜色星穹）"
 
-        if len(args) >= 2 and args[0] in ("mode", "模式"):
-            mode = normalize_mode(args[1])
-            self.storage.update_prefs(sender_key, default_mode=mode)
-            return f"已将你的默认查询模式设为 {MODE_DISPLAY.get(mode, mode)}。"
+        if len(args) >= 2 and args[0] in ("mode", "模式", "gamemode", "gm"):
+            mode = normalize_mode(args[1], default="")
+            if not mode:
+                return "无效模式，请使用 0(std) / 1(taiko) / 2(catch) / 3(mania) 或 osu / taiko / catch / mania。"
+            self.storage.set_default_mode(sender_key, mode, server=parsed.server)
+            return f"已将你的默认查询模式切换为 **{MODE_DISPLAY.get(mode, mode)}**。"
 
         return None
+
+    def _handle_gamemode(self, parsed: ParsedCommand, sender_key: str) -> str:
+        raw_target = parsed.mode
+        if not raw_target and parsed.sub_args:
+            raw_target = normalize_mode(parsed.sub_args[0], default="")
+        if not raw_target:
+            prefs = self.storage.get_prefs(sender_key)
+            cur_label = MODE_DISPLAY.get(prefs.default_mode, prefs.default_mode)
+            return (
+                f"当前默认模式：{cur_label}\n"
+                f"切换用法：`!gamemode <0|1|2|3>`（短指令 `!gm`）\n"
+                f"· 0 / osu / std → osu!std\n"
+                f"· 1 / taiko → osu!taiko\n"
+                f"· 2 / catch / ctb → osu!catch\n"
+                f"· 3 / mania → osu!mania"
+            )
+        self.storage.set_default_mode(sender_key, raw_target, server=parsed.server)
+        label = MODE_DISPLAY.get(raw_target, raw_target)
+        scope = f"（{SERVER_META[parsed.server]['label']}）" if parsed.server else ""
+        return f"已切换默认游戏模式为 {label}{scope}！"
 
     async def _handle_bind(self, parsed: ParsedCommand, sender_key: str) -> str:
         if not parsed.target_user:

@@ -179,6 +179,22 @@ class OsuStorage:
             )
         return UserPrefs(user_key, new_srv, new_mode, new_theme)
 
+    def set_default_mode(self, user_key: str, mode: str, server: str | None = None) -> None:
+        """Update default mode in both user_prefs and existing user_bindings so it takes effect immediately."""
+        self.update_prefs(user_key, default_mode=mode)
+        now = int(time.time())
+        with self._connect() as conn:
+            if server:
+                conn.execute(
+                    "UPDATE user_bindings SET default_mode = ?, updated_at = ? WHERE user_key = ? AND server = ?",
+                    (mode, now, user_key, server),
+                )
+            else:
+                conn.execute(
+                    "UPDATE user_bindings SET default_mode = ?, updated_at = ? WHERE user_key = ?",
+                    (mode, now, user_key),
+                )
+
     # ------------------------------------------------------------------ #
     # Per-session last beatmap / MP room memory
     # ------------------------------------------------------------------ #

@@ -75,6 +75,11 @@ COMMAND_ALIASES: dict[str, str] = {
     "match": "mp",
     "room": "mp",
     "ymmp": "mp",
+    # Gamemode quick switch
+    "gamemode": "gamemode",
+    "gm": "gamemode",
+    "mode": "gamemode",
+    "setmode": "gamemode",
     # Help & personal preferences
     "osu": "osu",
     "osuhelp": "osu",
@@ -209,7 +214,7 @@ def parse_command(text: str) -> ParsedCommand | None:
         rest = sp[1] if len(sp) > 1 else ""
     elif rest and not rest[0].isspace():
         # Something like `!bp1` or `!re2`? Allow digits directly after short cmds (`re2`, `pr3`, `bp1`)
-        if re.match(r"^\d{1,3}(\s|$)", rest) and raw_cmd in ("re", "r", "pr", "p", "bp", "b"):
+        if re.match(r"^\d{1,3}(\s|$)", rest) and raw_cmd in ("re", "r", "pr", "p", "bp", "b", "gm", "gamemode", "mode"):
             rest = " " + rest
         else:
             return None

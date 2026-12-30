@@ -24,7 +24,8 @@
 | `!score` | `!s` | 指定谱面个人成绩 | `!score 2316176 +HR` |
 | `!map` | `!m`、`!ymm` | 谱面信息 + 模拟 PP + 全难度 ID | `!map 339055 +HDDT` |
 | `!mp` | `!match`、`!room` | 视奸多人房开歌列表 | `!mp 116845234`（STB） / `!mp <Lazer链接>` |
-| `!osu` | `!osuhelp` | 帮助与个人主题/模式切换 | `!osu theme auto/light/dark` |
+| `!gamemode` | `!gm`、`!mode` | 切换默认游戏模式 | `!gamemode 0` / `!gm 3` / `!gm mania` |
+| `!osu` | `!help`、`!osuhelp` | 帮助图片卡与主题设置 | `!help` / `!osu theme auto/light/dark` |
 
 **通用修饰后缀**：
 - 模式：`:0`/`:osu`、`:1`/`:taiko`、`:2`/`:catch`、`:3`/`:mania`
